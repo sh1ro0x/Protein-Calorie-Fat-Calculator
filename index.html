@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protein-Calorie-Fat Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Protein-Calorie-Fat Calculator</h1>
+        <p>Calculate your daily targets for Maintenance, Cutting, and Bulking. Para maging healthy ka naman.</p>
+
+        <div class="calculator-box">
+            <div class="input-group">
+                <label>Sex</label>
+                <select id="gender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Your age</label>
+                <input type="number" id="age" placeholder="years old">
+            </div>
+
+            <div class="input-group">
+                <label>Weight (kg)</label>
+                <input type="number" id="weight" placeholder="kg">
+            </div>
+
+            <div class="input-group">
+                <label>Height (cm)</label>
+                <input type="number" id="height" placeholder="cm">
+            </div>
+
+            <div class="input-group">
+                <label>Activity Level</label>
+                <select id="activity">
+                    <option value="1.2">Sedentary (office job)</option>
+                    <option value="1.375">Light Exercise (1-2 days/week)</option>
+                    <option value="1.55">Moderate Exercise (3-5 days/week)</option>
+                    <option value="1.725">Heavy Exercise (6-7 days/week)</option>
+                    <option value="1.9">Athlete (2x per day)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Fat Percentage Target (Default 20%)</label>
+                <input type="number" id="fatPercent" value="20">
+            </div>
+
+            <div class="button-group">
+                <button onclick="calculateMacros()">Calculate Macros</button>
+                <button onclick="resetCalculator()" class="reset-btn">Reset</button>
+            </div>
+        </div>
+
+        <div id="results-area" class="hidden">
+    
+    <div id="printable-area" style="padding: 20px; background-color: #ffffff; border-radius: 10px;">
+        <h2>Your Results</h2>
+        <div class="stats-container">
+            <div class="stat-box">
+                <span class="stat-label">Current Weight</span>
+                <span id="weight-display" class="stat-value">--</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Your BMI Score</span>
+                <span id="bmi-display" class="stat-value">--</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Category</span>
+                <span id="bmi-category" class="stat-value">--</span>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Goal</th>
+                    <th>Total Calories</th>
+                    <th>Protein (g)</th>
+                    <th>Fats (g)</th>
+                    <th>Carbs (g)</th>
+                </tr>
+            </thead>
+            <tbody id="results-table-body">
+                </tbody>
+        </table>
+        
+        <div class="notes">
+            <p><strong>Logic Used:</strong></p>
+            <ul>
+                <li>Protein: 0.8g per lb of bodyweight (4 cal/g).</li>
+                <li>Fats: 20% of total calories (9 cal/g).</li>
+                <li>Carbs: Remaining calories (4 cal/g).</li>
+            </ul>
+        </div>
+    </div>
+    <button onclick="downloadResults()" style="margin-top: 15px; background-color: #27ae60; width: 100%;">Download Results as Image</button>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
